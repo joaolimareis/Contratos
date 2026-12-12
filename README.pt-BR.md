@@ -77,6 +77,8 @@ npm run dev                 # http://localhost:5173
 - Segredos só em variáveis de ambiente (documentadas em `.env.example`; o `.env` nunca vai para o Git)
 - Portas do banco e do storage expostas só em `localhost` no Docker Compose
 
+Detalhes da revisão de segurança de dezembro de 2026 e das correções: [SECURITY.md](SECURITY.md) (em inglês).
+
 ## O que aprendi
 
 - Modelar um banco relacional e evoluí-lo com segurança usando migrations

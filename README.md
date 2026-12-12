@@ -112,6 +112,8 @@ Full request/response schemas are in the Swagger docs.
 - Secrets only in environment variables (`.env.example` documents them; `.env` is never committed)
 - Database and storage ports bound to `localhost` in Docker Compose
 
+Details of the December 2026 security review and how issues were fixed: [SECURITY.md](SECURITY.md).
+
 ## What I learned
 
 - Designing a relational model and evolving it safely with migrations
