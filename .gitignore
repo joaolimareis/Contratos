@@ -1,2 +1,6 @@
 .vercel
 .env*
+!.env.example
+*.sql
+*.dump
+uploads_backup/

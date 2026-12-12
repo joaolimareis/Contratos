@@ -16,6 +16,7 @@ import recebimentosRoutes from "./routes/recebimentosRoutes.js";
 import loginRoutes from "./routes/loginRoutes.js";
 
 import errorHandling from "./middlewares/errorHandler.js";
+import authMiddleware from "./middlewares/authMiddleware.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -121,14 +122,20 @@ app.get("/api/health", (req, res) => {
 });
 
 // ROTAS
+// Rota pública: login (a rota /me já exige token por conta própria)
+app.use("/api", loginRoutes);
+
+// Daqui para baixo, todas as rotas exigem usuário autenticado
+app.use("/api", authMiddleware);
 app.use("/api", usuariosRoutes);
 app.use("/api", locatariosRoutes);
 app.use("/api", locadorRoutes);
 app.use("/api", imoveisRoutes);
 app.use("/api", contratosRoutes);
 app.use("/api", recebimentosRoutes);
-app.use("/api", loginRoutes);
-app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+
+// Arquivos enviados (contratos, comprovantes) também só com login
+app.use("/uploads", authMiddleware, express.static(path.join(__dirname, "uploads")));
 
 // TRATAMENTO DE ERROS — SEMPRE POR ÚLTIMO
 app.use(errorHandling);

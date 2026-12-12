@@ -6,21 +6,22 @@ services:
       POSTGRES_USER: ${DB_USER}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
       POSTGRES_DB: ${DB_NAME}
-      POSTGRES_HOST_AUTH_METHOD: trust
       PGDATA: /var/lib/postgresql/data 
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"   # banco acessível só nesta máquina
     volumes:
       - postgres_data:/var/lib/postgresql/data
   storage:
     image: dxflrs/garage:v1.0.1   # confira a tag mais recente no Docker Hub
     container_name: contratos-storage
     ports:
-      - "3900:3900"
+      - "127.0.0.1:3900:3900"
     volumes:
       - ./garage.toml:/etc/garage.toml
       - garage_meta:/var/lib/garage/meta
       - garage_data:/var/lib/garage/data
+    environment:
+      GARAGE_RPC_SECRET: ${GARAGE_RPC_SECRET}
     restart: unless-stopped
 
   backend:
@@ -36,15 +37,16 @@ services:
       PORT: 3001
       DB_HOST: postgres
       DB_PORT: 5432
-      DB_USER: postgres
+      DB_USER: ${DB_USER}
       DB_PASSWORD: ${DB_PASSWORD}
-      DB_NAME: contratos
+      DB_NAME: ${DB_NAME}
       S3_ENDPOINT: http://storage:3900
       S3_PUBLIC_ENDPOINT: http://localhost:3900
       S3_REGION: garage
       S3_BUCKET: contratos
       S3_ACCESS_KEY: ${S3_ACCESS_KEY}
       S3_SECRET_KEY: ${S3_SECRET_KEY}
+      JWT_SECRET: ${JWT_SECRET}
 
 volumes:
   postgres_data:
